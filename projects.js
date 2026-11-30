@@ -1,11 +1,11 @@
-/* ==================== VERIFIED PROJECTS & HOUSE PRICE ML DATA ==================== */
+/* ==================== VERIFIED PROJECTS & CUSTOMER CHURN ML DATA ==================== */
 const projectsData = [
   {
     title: "DEVMIND",
     tag: "{ AI ENGINEERING // REPOSITORY & CODE REVIEW }",
     year: "2026",
     date: "2026",
-    desc: "Built an AI-powered software reliability and engineering assistant with repository analysis, code review, diff parsing and static analysis to identify code issues[cite: 11]. Implemented background job processing, database migrations, CSRF protection and automated tests for secure engineering workflows[cite: 11].",
+    desc: "Built an AI-powered software reliability and engineering assistant with repository analysis, code review, diff parsing and static analysis to identify code issues. Implemented background job processing, database migrations, CSRF protection and automated tests for secure engineering workflows.",
     stack: ["Python", "FastAPI", "PostgreSQL", "Redis"],
     github: "https://github.com/shubhamgawas4506-coder",
     gradient: "linear-gradient(135deg, #1D4ED8 0%, #0A1936 55%, #05070B 100%)",
@@ -16,7 +16,7 @@ const projectsData = [
     tag: "{ MULTI-AGENT AI // SYNTHESIS & WORKFLOWS }",
     year: "2026",
     date: "2026",
-    desc: "Developed a personal AI research assistant using multi-agent workflows to support research, information synthesis and structured responses[cite: 11]. Integrated AI inference, research modes and conversation history in a deployed, owner-only application with restricted access[cite: 11].",
+    desc: "Developed a personal AI research assistant using multi-agent workflows to support research, information synthesis and structured responses. Integrated AI inference, research modes and conversation history in a deployed, owner-only application with restricted access.",
     stack: ["Python", "Groq", "Multi-Agent AI"],
     github: "https://github.com/shubhamgawas4506-coder",
     gradient: "linear-gradient(135deg, #0284C7 0%, #0F172A 55%, #05070B 100%)",
@@ -27,7 +27,7 @@ const projectsData = [
     tag: "{ MACHINE LEARNING // CLASSIFICATION }",
     year: "NOV 2026",
     date: "November 2026",
-    desc: "Developed a supervised classification project to predict Airbnb room types in New York City using data preprocessing, exploratory analysis, feature engineering and model evaluation[cite: 11].",
+    desc: "Developed a supervised classification project to predict Airbnb room types in New York City using data preprocessing, exploratory analysis, feature engineering and model evaluation.",
     stack: ["Python", "Scikit-learn", "Pandas", "NumPy"],
     github: "https://github.com/shubhamgawas4506-coder/NYC-Airbnb-Room-Type-Predictor-Using-Machine-Learning",
     gradient: "linear-gradient(135deg, #2563EB 0%, #1E1B4B 60%, #05070B 100%)",
@@ -43,6 +43,17 @@ const projectsData = [
     github: "https://github.com/shubhamgawas4506-coder/House-Price-Prediction-Using-Machine-Learning",
     gradient: "linear-gradient(135deg, #059669 0%, #064E3B 55%, #05070B 100%)",
     dirName: "HOUSE_PRICE.DIR"
+  },
+  {
+    title: "CUSTOMER CHURN PREDICTION",
+    tag: "{ FINANCIAL ML // CLASSIFICATION PIPELINE }",
+    year: "2026",
+    date: "2026",
+    desc: "Developed an end-to-end Customer Churn Prediction project using Machine Learning in Python, focusing on identifying customers likely to leave a bank through data preprocessing, exploratory data analysis, feature engineering, and model evaluation across Logistic Regression, Random Forest, and XGBoost.",
+    stack: ["Python", "Scikit-learn", "XGBoost", "Pandas"],
+    github: "https://github.com/shubhamgawas4506-coder/Customer-Churn-Prediction-Using-Machine-Learning",
+    gradient: "linear-gradient(135deg, #0D9488 0%, #111827 60%, #05070B 100%)",
+    dirName: "CHURN_PREDICT.DIR"
   }
 ];
 
@@ -100,14 +111,14 @@ function renderProjects() {
   projectsData.forEach((proj, idx) => {
     const offset = idx - activeProj;
     const card = document.createElement("div");
-    card.className = "iso-card p-6 flex flex-col justify-between cursor-pointer";
+    card.className = "iso-card p-5 sm:p-6 flex flex-col justify-between cursor-pointer";
     card.style.background = proj.gradient;
 
-    const translateX = offset * (isMobile ? 28 : 48);
-    const translateY = offset * (isMobile ? -16 : -24);
-    const translateZ = -Math.abs(offset) * (isMobile ? 55 : 80);
-    const rotateY = isMobile ? -16 : -28;
-    const rotateX = isMobile ? 8 : 12;
+    const translateX = offset * (isMobile ? 16 : 48);
+    const translateY = offset * (isMobile ? -12 : -24);
+    const translateZ = -Math.abs(offset) * (isMobile ? 45 : 80);
+    const rotateY = isMobile ? -10 : -28;
+    const rotateX = isMobile ? 6 : 12;
     const opacity = Math.abs(offset) > 3 ? 0 : 1 - Math.abs(offset) * 0.22;
 
     card.style.transform = `translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
@@ -120,11 +131,11 @@ function renderProjects() {
         <span class="text-iceCyan font-bold">${proj.year}</span>
       </div>
       <div>
-        <p class="font-tech text-xs text-iceCyan uppercase tracking-widest mb-1">${proj.tag}</p>
-        <h4 class="font-anton text-2xl sm:text-3xl tracking-wide text-white">${proj.title}</h4>
+        <p class="font-tech text-[10px] sm:text-xs text-iceCyan uppercase tracking-widest mb-1">${proj.tag}</p>
+        <h4 class="font-anton text-xl sm:text-3xl tracking-wide text-white">${proj.title}</h4>
       </div>
       <div class="flex items-center justify-between pt-2 border-t border-white/15">
-        <div class="flex flex-wrap gap-1 font-tech max-w-[200px]">
+        <div class="flex flex-wrap gap-1 font-tech max-w-[190px]">
           ${proj.stack.slice(0, 3).map(s => `<span class="px-1.5 py-0.5 rounded bg-black/45 border border-white/15 text-[9px] text-white/90">${s}</span>`).join("")}
         </div>
         <a href="${proj.github}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
